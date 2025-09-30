@@ -15,6 +15,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:lambdatest": "node scripts/test-lambdatest.js",
+    "test:deployed": "node scripts/test-deployed.js",
     "test:single": "node scripts/single-test.js",
     "test:cross-browser": "node scripts/cross-browser-test.js",
     "test:e2e": "jest tests/e2e/",

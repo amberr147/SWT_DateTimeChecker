@@ -98,10 +98,6 @@ const DateTimeChecker = () => {
     }
   };
 
-  const convertTimezone = (date, targetTimezone) => {
-    return new Date(date.toLocaleString("en-US", { timeZone: targetTimezone }));
-  };
-
   const getCurrentTimeInTimezone = () => {
     const now = new Date();
     try {
