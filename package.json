@@ -2,6 +2,7 @@
   "name": "date-time-checker",
   "version": "0.1.0",
   "private": true,
+  "homepage": ".",
   "dependencies": {
     "@lambdatest/node-tunnel": "^4.0.9",
     "@testing-library/user-event": "^13.5.0",
@@ -14,6 +15,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build:vercel": "CI=false npm run build",
     "test": "react-scripts test",
     "test:lambdatest": "node scripts/test-lambdatest.js",
     "test:deployed": "node scripts/test-deployed.js",
@@ -49,5 +51,9 @@
     "@testing-library/react": "^16.3.0",
     "jest-environment-jsdom": "^30.2.0",
     "selenium-webdriver": "^4.35.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
   }
 }
