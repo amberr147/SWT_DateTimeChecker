@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import "./DateTimeChecker.css";
 
 const DateTimeChecker = () => {
-  const [inputDate, setInputDate] = useState("");
+  const [dateInput, setDateInput] = useState(""); // dd/mm/yyyy format
   const [inputTime, setInputTime] = useState("");
   const [result, setResult] = useState(null);
   const [timezone, setTimezone] = useState("UTC");
+  const [showCalendar, setShowCalendar] = useState(false);
 
   const timezones = [
     { value: "UTC", label: "UTC" },
@@ -18,222 +19,316 @@ const DateTimeChecker = () => {
     { value: "Australia/Sydney", label: "Sydney (AEST/AEDT)" },
   ];
 
+  // Parse dd/mm/yyyy input
+  const parseDateInput = (input) => {
+    const parts = input.split("/");
+    if (parts.length !== 3) return null;
+
+    const day = parseInt(parts[0]);
+    const month = parseInt(parts[1]);
+    const year = parseInt(parts[2]);
+
+    return { day, month, year };
+  };
+
+  // Validate day with specific messages
+  const validateDay = (day) => {
+    if (isNaN(day)) {
+      alert("Input data for Day is incorrect format!");
+      return false;
+    }
+
+    if (day < 1 || day > 31) {
+      alert("Input data for Day is out of range!");
+      return false;
+    }
+
+    return true;
+  };
+
+  // Validate month
+  const validateMonth = (month) => {
+    if (isNaN(month)) {
+      alert("Input data for Month is incorrect format!");
+      return false;
+    }
+
+    if (month < 1 || month > 12) {
+      alert("Input data for Month is out of range!");
+      return false;
+    }
+
+    return true;
+  };
+
+  // Validate year
+  const validateYear = (year) => {
+    if (isNaN(year)) {
+      alert("Input data for Year is incorrect format!");
+      return false;
+    }
+
+    if (year < 1000 || year > 9999) {
+      alert("Input data for Year is out of range!");
+      return false;
+    }
+
+    return true;
+  };
+
+  // Check if date exists in Gregorian calendar
+  const isValidDate = (year, month, day) => {
+    const date = new Date(year, month - 1, day);
+    return (
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+    );
+  };
+
+  // Get days in month
+  const getDaysInMonth = (year, month) => {
+    return new Date(year, month, 0).getDate();
+  };
+
+  // Main validation function
   const validateDateTime = () => {
-    if (!inputDate) {
-      setResult({ error: "Please enter a date" });
+    if (!dateInput.trim()) {
+      alert("Please enter a date!");
       return;
     }
 
-    try {
-      const dateTimeString = inputTime
-        ? `${inputDate}T${inputTime}`
-        : inputDate;
-      const date = new Date(dateTimeString);
-
-      if (isNaN(date.getTime())) {
-        setResult({ error: "Invalid date or time format" });
-        return;
-      }
-
-      const now = new Date();
-      const timeDiff = date.getTime() - now.getTime();
-      const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-      const hoursDiff = Math.floor(Math.abs(timeDiff) / (1000 * 60 * 60));
-      const minutesDiff = Math.floor(Math.abs(timeDiff) / (1000 * 60));
-
-      let relativeTime = "";
-      if (timeDiff > 0) {
-        if (daysDiff > 0) {
-          relativeTime = `${daysDiff} day(s) in the future`;
-        } else if (hoursDiff > 0) {
-          relativeTime = `${hoursDiff} hour(s) in the future`;
-        } else if (minutesDiff > 0) {
-          relativeTime = `${minutesDiff} minute(s) in the future`;
-        } else {
-          relativeTime = "Less than a minute in the future";
-        }
-      } else if (timeDiff < 0) {
-        if (daysDiff < -1) {
-          relativeTime = `${Math.abs(daysDiff)} day(s) ago`;
-        } else if (hoursDiff > 0) {
-          relativeTime = `${hoursDiff} hour(s) ago`;
-        } else if (minutesDiff > 0) {
-          relativeTime = `${minutesDiff} minute(s) ago`;
-        } else {
-          relativeTime = "Less than a minute ago";
-        }
-      } else {
-        relativeTime = "Right now!";
-      }
-
-      setResult({
-        isValid: true,
-        originalDate: date,
-        formattedDate: date.toLocaleDateString("en-US", {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        }),
-        formattedTime: date.toLocaleTimeString("en-US", {
-          hour12: true,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        }),
-        timestamp: date.getTime(),
-        relativeTime: relativeTime,
-        dayOfWeek: date.getDay(),
-        dayOfYear: Math.floor(
-          (date - new Date(date.getFullYear(), 0, 0)) / 86400000
-        ),
-        weekNumber: Math.ceil(
-          ((date - new Date(date.getFullYear(), 0, 1)) / 86400000 + 1) / 7
-        ),
-        isWeekend: date.getDay() === 0 || date.getDay() === 6,
-        timezoneName: timezone,
-      });
-    } catch (error) {
-      setResult({ error: "Error processing date/time" });
+    // Parse date input
+    const parsed = parseDateInput(dateInput);
+    if (!parsed) {
+      alert("Please enter date in dd/mm/yyyy format!");
+      return;
     }
-  };
 
-  const getCurrentTimeInTimezone = () => {
-    const now = new Date();
-    try {
-      const timeInTz = now.toLocaleString("en-US", {
-        timeZone: timezone,
+    const { day, month, year } = parsed;
+
+    // Validate each component
+    if (!validateDay(day)) return;
+    if (!validateMonth(month)) return;
+    if (!validateYear(year)) return;
+
+    // Check if date is valid
+    const dateString = `${day}/${month}/${year}`;
+
+    if (isValidDate(year, month, day)) {
+      alert(`${dateString} is correct date time!`);
+
+      // Show additional validation result
+      const date = new Date(year, month - 1, day);
+      const options = {
         weekday: "long",
         year: "numeric",
         month: "long",
         day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
+        timeZone: timezone,
+      };
+
+      let resultText = `✅ Valid Date & Time\n`;
+      resultText += `Date: ${date.toLocaleDateString("en-US", options)}\n`;
+
+      if (inputTime) {
+        const [hours, minutes] = inputTime.split(":");
+        resultText += `Time: ${hours}:${minutes}\n`;
+
+        // Create full datetime
+        const fullDateTime = new Date(year, month - 1, day, hours, minutes);
+        const timeInTimezone = getCurrentTimeInTimezone(fullDateTime, timezone);
+        resultText += `In ${timezone}: ${timeInTimezone}\n`;
+      }
+
+      resultText += `Days in month: ${getDaysInMonth(year, month)}`;
+
+      setResult({
+        type: "success",
+        message: resultText,
       });
-      return timeInTz;
-    } catch (error) {
-      return "Invalid timezone";
+    } else {
+      alert(`${dateString} is NOT correct date time!`);
+
+      setResult({
+        type: "error",
+        message: `❌ Invalid Date: ${dateString}\nThis date does not exist in the Gregorian calendar.`,
+      });
     }
   };
 
+  // Get current time in timezone
+  const getCurrentTimeInTimezone = (date, tz) => {
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(date);
+    } catch (error) {
+      return date.toLocaleString();
+    }
+  };
+
+  // Clear form
   const clearForm = () => {
-    setInputDate("");
+    setDateInput("");
     setInputTime("");
     setResult(null);
   };
 
+  // Set to current date/time
   const setToNow = () => {
     const now = new Date();
-    setInputDate(now.toISOString().split("T")[0]);
-    setInputTime(now.toTimeString().split(" ")[0].substring(0, 5));
+
+    // Set dd/mm/yyyy format
+    const day = now.getDate().toString().padStart(2, "0");
+    const month = (now.getMonth() + 1).toString().padStart(2, "0");
+    const year = now.getFullYear();
+    setDateInput(`${day}/${month}/${year}`);
+
+    // Set current time
+    const hours = now.getHours().toString().padStart(2, "0");
+    const minutes = now.getMinutes().toString().padStart(2, "0");
+    setInputTime(`${hours}:${minutes}`);
   };
+
+  // Handle calendar date selection
+  const handleCalendarSelect = (e) => {
+    const selectedDate = new Date(e.target.value);
+    const day = selectedDate.getDate().toString().padStart(2, "0");
+    const month = (selectedDate.getMonth() + 1).toString().padStart(2, "0");
+    const year = selectedDate.getFullYear();
+
+    setDateInput(`${day}/${month}/${year}`);
+    setShowCalendar(false);
+  };
+
+  // Convert dd/mm/yyyy to yyyy-mm-dd for date input
+  const getDateInputValue = () => {
+    const parsed = parseDateInput(dateInput);
+    if (
+      parsed &&
+      !isNaN(parsed.day) &&
+      !isNaN(parsed.month) &&
+      !isNaN(parsed.year)
+    ) {
+      const { day, month, year } = parsed;
+      if (year >= 1000 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+        return `${year}-${month.toString().padStart(2, "0")}-${day
+          .toString()
+          .padStart(2, "0")}`;
+      }
+    }
+    return "";
+  };
+
+  const exampleDateTime = getCurrentTimeInTimezone(new Date(), timezone);
 
   return (
     <div className="datetime-checker">
-      <div className="checker-card">
-        <h2>Date & Time Validator</h2>
+      <h2>Enhanced Date & Time Validator</h2>
 
-        <div className="form-section">
-          <div className="input-group">
-            <label htmlFor="date-input">Date:</label>
-            <input
-              id="date-input"
-              type="date"
-              value={inputDate}
-              onChange={(e) => setInputDate(e.target.value)}
-              className="date-input"
-            />
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="time-input">Time (Optional):</label>
-            <input
-              id="time-input"
-              type="time"
-              value={inputTime}
-              onChange={(e) => setInputTime(e.target.value)}
-              className="time-input"
-            />
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="timezone-select">Timezone:</label>
-            <select
-              id="timezone-select"
-              value={timezone}
-              onChange={(e) => setTimezone(e.target.value)}
-              className="timezone-select"
-            >
-              {timezones.map((tz) => (
-                <option key={tz.value} value={tz.value}>
-                  {tz.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="button-group">
-            <button onClick={validateDateTime} className="btn btn-primary">
-              Check Date & Time
-            </button>
-            <button onClick={setToNow} className="btn btn-secondary">
-              Set to Now
-            </button>
-            <button onClick={clearForm} className="btn btn-clear">
-              Clear
-            </button>
-          </div>
+      <div className="form-group">
+        <label htmlFor="date">Date (dd/mm/yyyy):</label>
+        <div className="date-input-container">
+          <input
+            type="text"
+            id="date"
+            value={dateInput}
+            onChange={(e) => setDateInput(e.target.value)}
+            placeholder="dd/mm/yyyy (e.g., 25/12/2024)"
+            className="date-text-input"
+          />
+          <button
+            type="button"
+            onClick={() => setShowCalendar(!showCalendar)}
+            className="calendar-toggle"
+            title="Open Calendar"
+          >
+            📅
+          </button>
         </div>
 
-        {result && (
-          <div className="result-section">
-            {result.error ? (
-              <div className="error-message">
-                <h3>❌ Error</h3>
-                <p>{result.error}</p>
-              </div>
-            ) : (
-              <div className="success-message">
-                <h3>✅ Valid Date & Time</h3>
-                <div className="result-grid">
-                  <div className="result-item">
-                    <strong>Date:</strong> {result.formattedDate}
-                  </div>
-                  <div className="result-item">
-                    <strong>Time:</strong> {result.formattedTime}
-                  </div>
-                  <div className="result-item">
-                    <strong>Relative Time:</strong> {result.relativeTime}
-                  </div>
-                  <div className="result-item">
-                    <strong>Timestamp:</strong> {result.timestamp}
-                  </div>
-                  <div className="result-item">
-                    <strong>Day of Year:</strong> {result.dayOfYear}
-                  </div>
-                  <div className="result-item">
-                    <strong>Week Number:</strong> {result.weekNumber}
-                  </div>
-                  <div className="result-item">
-                    <strong>Weekend:</strong> {result.isWeekend ? "Yes" : "No"}
-                  </div>
-                  <div className="result-item">
-                    <strong>Timezone:</strong> {result.timezoneName}
-                  </div>
-                </div>
-              </div>
-            )}
+        {showCalendar && (
+          <div className="calendar-popup">
+            <input
+              type="date"
+              value={getDateInputValue()}
+              onChange={handleCalendarSelect}
+              className="calendar-input"
+            />
           </div>
         )}
+      </div>
 
-        <div className="timezone-info">
-          <h3>Current Time in Selected Timezone</h3>
-          <div className="current-timezone-time">
-            {getCurrentTimeInTimezone()}
-          </div>
+      <div className="form-group">
+        <label htmlFor="time">Time (optional):</label>
+        <input
+          type="time"
+          id="time"
+          value={inputTime}
+          onChange={(e) => setInputTime(e.target.value)}
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="timezone">Timezone:</label>
+        <select
+          id="timezone"
+          value={timezone}
+          onChange={(e) => setTimezone(e.target.value)}
+        >
+          {timezones.map((tz) => (
+            <option key={tz.value} value={tz.value}>
+              {tz.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="button-group">
+        <button onClick={validateDateTime} className="validate-btn">
+          Check Date & Time
+        </button>
+        <button onClick={setToNow} className="now-btn">
+          Set to Now
+        </button>
+        <button onClick={clearForm} className="clear-btn">
+          Clear
+        </button>
+      </div>
+
+      {result && (
+        <div
+          className={`result ${
+            result.type === "success" ? "success-message" : "error-message"
+          }`}
+        >
+          <pre>{result.message}</pre>
         </div>
+      )}
+
+      <div className="time-display">
+        <h3>Current Time in {timezone}:</h3>
+        <p className="current-time">{exampleDateTime}</p>
+      </div>
+
+      <div className="validation-info">
+        <h3>Validation Rules:</h3>
+        <ul>
+          <li>📅 Format: dd/mm/yyyy (e.g., 25/12/2024)</li>
+          <li>🔢 Day: 1-31 (must be valid for the month)</li>
+          <li>📅 Month: 1-12</li>
+          <li>📆 Year: 1000-9999</li>
+          <li>✅ Date must exist in Gregorian calendar</li>
+          <li>⚠️ Invalid entries will show specific error messages</li>
+        </ul>
       </div>
     </div>
   );
