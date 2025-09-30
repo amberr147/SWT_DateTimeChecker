@@ -15,18 +15,9 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "build:vercel": "CI=false npm run build",
     "test": "react-scripts test",
-    "test:lambdatest": "node scripts/test-lambdatest.js",
-    "test:deployed": "node scripts/test-deployed.js",
-    "test:desktop": "node scripts/desktop-test.js",
-    "test:single": "node scripts/single-test.js",
+    "demo:teacher": "node scripts/teacher-demo.js",
     "test:cross-browser": "node scripts/cross-browser-test.js",
-    "test:e2e": "jest tests/e2e/",
-    "debug:env": "node scripts/debug-env.js",
-    "debug:test": "node scripts/debug-test.js",
-    "debug:simple": "node scripts/simple-debug.js",
-    "tunnel": "node scripts/start-tunnel.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

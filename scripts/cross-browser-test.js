@@ -34,44 +34,39 @@ async function runTestOnCapability(capability) {
     }
     console.log("✅ Header element found");
 
-    // Test 2: Date input functionality
+    // Test 2: Date input functionality (updated for dd/mm/yyyy text input)
     const dateInput = await driver.wait(
-      until.elementLocated(By.css('input[type="date"]')),
+      until.elementLocated(By.css('input[type="text"]#date')),
       10000
     );
-    await dateInput.sendKeys("12252024"); // Format might vary by browser
+    await dateInput.clear();
+    await dateInput.sendKeys("25/12/2024"); // dd/mm/yyyy format
     console.log("✅ Date input works");
 
     // Test 3: Timezone selection
-    const timezoneSelect = await driver.findElement(By.css("select"));
+    const timezoneSelect = await driver.findElement(By.css("select#timezone"));
     await timezoneSelect.sendKeys("Asia/Ho_Chi_Minh");
     console.log("✅ Timezone selection works");
 
     // Test 4: Check Date & Time button
-    const checkButton = await driver.findElement(
-      By.xpath("//button[contains(text(), 'Check Date & Time')]")
-    );
+    const checkButton = await driver.findElement(By.css(".validate-btn"));
     await checkButton.click();
     console.log("✅ Check button clicked");
 
-    // Test 5: Wait for result (either success or error)
-    await driver.wait(
-      until.elementLocated(By.css(".success-message, .error-message")),
-      10000
-    );
-    console.log("✅ Result displayed");
+    // Test 5: Wait for alert and handle it
+    await driver.wait(until.alertIsPresent(), 10000);
+    const alert = await driver.switchTo().alert();
+    const alertText = await alert.getText();
+    await alert.accept();
+    console.log(`✅ Alert displayed: "${alertText}"`);
 
     // Test 6: Set to Now functionality
-    const setNowButton = await driver.findElement(
-      By.xpath("//button[contains(text(), 'Set to Now')]")
-    );
+    const setNowButton = await driver.findElement(By.css(".now-btn"));
     await setNowButton.click();
     console.log("✅ Set to Now works");
 
     // Test 7: Clear functionality
-    const clearButton = await driver.findElement(
-      By.xpath("//button[contains(text(), 'Clear')]")
-    );
+    const clearButton = await driver.findElement(By.css(".clear-btn"));
     await clearButton.click();
     console.log("✅ Clear function works");
 
