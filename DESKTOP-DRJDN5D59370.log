@@ -1,0 +1,6 @@
+{"level":"info","time":"2025-09-30T21:12:10.584+0700","caller":"cmd/lt.go:207","msg":"LambdaTest Tunnel version: 3.2.21"}
+{"level":"info","time":"2025-09-30T21:12:12.161+0700","caller":"custom/setup.go:891","msg":"Tunnel binary started on port :59371"}
+{"level":"info","time":"2025-09-30T21:12:14.055+0700","caller":"core/lifecycle.go:318","msg":"Launching tunnel"}
+{"level":"info","time":"2025-09-30T21:12:17.283+0700","caller":"core/lifecycle.go:440","msg":"You can start testing now"}
+{"level":"info","time":"2025-09-30T21:12:17.283+0700","caller":"core/lifecycle.go:441","msg":"Tunnel ID: 8633857"}
+{"level":"info","time":"2025-09-30T21:12:44.358+0700","caller":"core/lifecycle.go:486","msg":"Stopping tunnel"}
