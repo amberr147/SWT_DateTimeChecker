@@ -1,11 +1,13 @@
 # 🔧 Fix Deploy Permission Error
 
-## ❌ Error:
+## ❌ Common Vercel Errors:
 
 ```
-sh: line 1: /vercel/path0/node_modules/.bin/react-scripts: Permission denied
-Error: Command "npm run build" exited with 126
+Error 1: sh: line 1: /vercel/path0/node_modules/.bin/react-scripts: Permission denied
+Error 2: Function Runtimes must have a valid version, for example `now-php@1.0.0`
 ```
+
+**✅ FIXED:** Updated `vercel.json` config!
 
 ## ✅ Solutions (Try in order):
 

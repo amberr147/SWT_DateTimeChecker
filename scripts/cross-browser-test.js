@@ -19,8 +19,8 @@ async function runTestOnCapability(capability) {
       } ${capability.version || capability.platformVersion}`
     );
 
-    // Navigate to app
-    await driver.get("http://localhost:3000");
+    // Navigate to deployed app
+    await driver.get("https://dtchman.netlify.app");
 
     // Wait for page to load
     await driver.wait(until.titleContains("Date Time Checker"), 10000);

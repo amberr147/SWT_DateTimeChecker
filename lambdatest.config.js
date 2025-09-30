@@ -16,8 +16,7 @@ const lambdaTestConfig = {
       name: "Date Time Checker - Chrome Windows",
       build: "Date Time Checker Build 1.0",
       project: "Date Time Checker Project",
-      tunnel: true,
-      tunnelName: "DateTimeCheckerTunnel",
+      tunnel: false, // No tunnel needed for public URL
     },
     {
       platform: "Windows 10",
@@ -27,8 +26,7 @@ const lambdaTestConfig = {
       name: "Date Time Checker - Firefox Windows",
       build: "Date Time Checker Build 1.0",
       project: "Date Time Checker Project",
-      tunnel: true,
-      tunnelName: "DateTimeCheckerTunnel",
+      tunnel: false, // No tunnel needed for public URL
     },
     {
       platform: "macOS Monterey",
@@ -38,8 +36,7 @@ const lambdaTestConfig = {
       name: "Date Time Checker - Safari Mac",
       build: "Date Time Checker Build 1.0",
       project: "Date Time Checker Project",
-      tunnel: true,
-      tunnelName: "DateTimeCheckerTunnel",
+      tunnel: false, // No tunnel needed for public URL
     },
     {
       platform: "Windows 10",
@@ -49,31 +46,28 @@ const lambdaTestConfig = {
       name: "Date Time Checker - Edge Windows",
       build: "Date Time Checker Build 1.0",
       project: "Date Time Checker Project",
-      tunnel: true,
-      tunnelName: "DateTimeCheckerTunnel",
+      tunnel: false, // No tunnel needed for public URL
     },
-    // Mobile browsers
+    // Mobile browsers (updated for better compatibility)
     {
       platformName: "Android",
       browserName: "Chrome",
-      platformVersion: "12",
-      deviceName: "Galaxy S21",
+      platformVersion: "11",
+      deviceName: "Galaxy S20",
       name: "Date Time Checker - Android Chrome",
       build: "Date Time Checker Build 1.0",
       project: "Date Time Checker Project",
-      tunnel: true,
-      tunnelName: "DateTimeCheckerTunnel",
+      tunnel: false, // No tunnel needed for public URL
     },
     {
       platformName: "iOS",
       browserName: "Safari",
-      platformVersion: "15",
-      deviceName: "iPhone 13",
+      platformVersion: "14",
+      deviceName: "iPhone 12",
       name: "Date Time Checker - iOS Safari",
       build: "Date Time Checker Build 1.0",
       project: "Date Time Checker Project",
-      tunnel: true,
-      tunnelName: "DateTimeCheckerTunnel",
+      tunnel: false, // No tunnel needed for public URL
     },
   ],
 };

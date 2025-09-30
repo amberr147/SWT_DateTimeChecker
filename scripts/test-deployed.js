@@ -1,5 +1,5 @@
-// Update this URL after deploying to Vercel
-const DEPLOYED_URL = "https://your-app.vercel.app"; // Replace with actual Vercel URL
+// ✅ NETLIFY DEPLOYED APP
+const DEPLOYED_URL = "https://dtchman.netlify.app"; // Your Netlify URL
 
 // Load environment variables from .env file
 require("dotenv").config();
@@ -113,7 +113,7 @@ async function testDeployedApp() {
 
 // Check if URL is updated
 if (DEPLOYED_URL === "https://your-app.vercel.app") {
-  console.log("❌ Please update DEPLOYED_URL with your actual Vercel URL");
+  console.log("❌ Please update DEPLOYED_URL with your actual Netlify URL");
   console.log("📝 Edit scripts/test-deployed.js and replace the URL");
   process.exit(1);
 }
