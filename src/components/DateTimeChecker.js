@@ -34,12 +34,18 @@ const DateTimeChecker = () => {
   // Validate day with specific messages
   const validateDay = (day) => {
     if (isNaN(day)) {
-      alert("Input data for Day is incorrect format!");
+      setResult({
+        type: "error",
+        message: "❌ Input data for Day is incorrect format!",
+      });
       return false;
     }
 
     if (day < 1 || day > 31) {
-      alert("Input data for Day is out of range!");
+      setResult({
+        type: "error",
+        message: "❌ Input data for Day is out of range!",
+      });
       return false;
     }
 
@@ -49,12 +55,18 @@ const DateTimeChecker = () => {
   // Validate month
   const validateMonth = (month) => {
     if (isNaN(month)) {
-      alert("Input data for Month is incorrect format!");
+      setResult({
+        type: "error",
+        message: "❌ Input data for Month is incorrect format!",
+      });
       return false;
     }
 
     if (month < 1 || month > 12) {
-      alert("Input data for Month is out of range!");
+      setResult({
+        type: "error",
+        message: "❌ Input data for Month is out of range!",
+      });
       return false;
     }
 
@@ -64,12 +76,18 @@ const DateTimeChecker = () => {
   // Validate year
   const validateYear = (year) => {
     if (isNaN(year)) {
-      alert("Input data for Year is incorrect format!");
+      setResult({
+        type: "error",
+        message: "❌ Input data for Year is incorrect format!",
+      });
       return false;
     }
 
     if (year < 1000 || year > 9999) {
-      alert("Input data for Year is out of range!");
+      setResult({
+        type: "error",
+        message: "❌ Input data for Year is out of range!",
+      });
       return false;
     }
 
@@ -94,14 +112,20 @@ const DateTimeChecker = () => {
   // Main validation function
   const validateDateTime = () => {
     if (!dateInput.trim()) {
-      alert("Please enter a date!");
+      setResult({
+        type: "error",
+        message: "❌ Please enter a date!",
+      });
       return;
     }
 
     // Parse date input
     const parsed = parseDateInput(dateInput);
     if (!parsed) {
-      alert("Please enter date in dd/mm/yyyy format!");
+      setResult({
+        type: "error",
+        message: "❌ Please enter date in dd/mm/yyyy format!",
+      });
       return;
     }
 
@@ -116,8 +140,6 @@ const DateTimeChecker = () => {
     const dateString = `${day}/${month}/${year}`;
 
     if (isValidDate(year, month, day)) {
-      alert(`${dateString} is correct date time!`);
-
       // Show additional validation result
       const date = new Date(year, month - 1, day);
       const options = {
@@ -148,11 +170,9 @@ const DateTimeChecker = () => {
         message: resultText,
       });
     } else {
-      alert(`${dateString} is NOT correct date time!`);
-
       setResult({
         type: "error",
-        message: `❌ Invalid Date: ${dateString}\nThis date does not exist in the Gregorian calendar.`,
+        message: `❌ ${dateString} is NOT correct date time!\nThis date does not exist in the Gregorian calendar.`,
       });
     }
   };

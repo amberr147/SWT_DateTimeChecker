@@ -53,12 +53,11 @@ async function runTestOnCapability(capability) {
     await checkButton.click();
     console.log("✅ Check button clicked");
 
-    // Test 5: Wait for alert and handle it
-    await driver.wait(until.alertIsPresent(), 10000);
-    const alert = await driver.switchTo().alert();
-    const alertText = await alert.getText();
-    await alert.accept();
-    console.log(`✅ Alert displayed: "${alertText}"`);
+    // Test 5: Wait for result display in the result box
+    await driver.wait(until.elementLocated(By.css(".result")), 10000);
+    const resultElement = await driver.findElement(By.css(".result"));
+    const resultText = await resultElement.getText();
+    console.log(`✅ Result displayed: "${resultText.substring(0, 50)}..."`);
 
     // Test 6: Set to Now functionality
     const setNowButton = await driver.findElement(By.css(".now-btn"));
