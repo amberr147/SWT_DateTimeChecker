@@ -11,9 +11,13 @@ describe("DateTimeChecker Component", () => {
   test("renders date time checker form", () => {
     render(<DateTimeChecker />);
 
-    expect(screen.getByText("Date & Time Validator")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Date:/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Time \(Optional\):/i)).toBeInTheDocument();
+    expect(
+      screen.getByText("Enhanced Date & Time Validator")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i)
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/Time \(optional\):/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Timezone:/i)).toBeInTheDocument();
   });
 
@@ -31,9 +35,9 @@ describe("DateTimeChecker Component", () => {
   test("shows success message for valid date", async () => {
     render(<DateTimeChecker />);
 
-    // Set a valid date
-    const dateInput = screen.getByLabelText(/Date:/i);
-    fireEvent.change(dateInput, { target: { value: "2024-12-25" } });
+    // Set a valid date in dd/mm/yyyy format
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
+    fireEvent.change(dateInput, { target: { value: "25/12/2024" } });
 
     const checkButton = screen.getByText("Check Date & Time");
     fireEvent.click(checkButton);
@@ -49,8 +53,8 @@ describe("DateTimeChecker Component", () => {
     const setNowButton = screen.getByText("Set to Now");
     fireEvent.click(setNowButton);
 
-    const dateInput = screen.getByLabelText(/Date:/i);
-    const timeInput = screen.getByLabelText(/Time \(Optional\):/i);
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
+    const timeInput = screen.getByLabelText(/Time \(optional\):/i);
 
     expect(dateInput.value).not.toBe("");
     expect(timeInput.value).not.toBe("");
@@ -60,10 +64,10 @@ describe("DateTimeChecker Component", () => {
     render(<DateTimeChecker />);
 
     // Set some values first
-    const dateInput = screen.getByLabelText(/Date:/i);
-    const timeInput = screen.getByLabelText(/Time \(Optional\):/i);
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
+    const timeInput = screen.getByLabelText(/Time \(optional\):/i);
 
-    fireEvent.change(dateInput, { target: { value: "2024-12-25" } });
+    fireEvent.change(dateInput, { target: { value: "25/12/2024" } });
     fireEvent.change(timeInput, { target: { value: "12:30" } });
 
     const clearButton = screen.getByText("Clear");
@@ -85,42 +89,79 @@ describe("DateTimeChecker Component", () => {
   test("displays current time in selected timezone", () => {
     render(<DateTimeChecker />);
 
-    expect(
-      screen.getByText("Current Time in Selected Timezone")
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Current Time in/i)).toBeInTheDocument();
   });
 
-  test("shows relative time information", async () => {
+  test("shows date information for future date", async () => {
     render(<DateTimeChecker />);
 
-    // Set a future date
+    // Set a future date in dd/mm/yyyy format
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowString = tomorrow.toISOString().split("T")[0];
+    const day = tomorrow.getDate().toString().padStart(2, "0");
+    const month = (tomorrow.getMonth() + 1).toString().padStart(2, "0");
+    const year = tomorrow.getFullYear();
+    const tomorrowString = `${day}/${month}/${year}`;
 
-    const dateInput = screen.getByLabelText(/Date:/i);
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
     fireEvent.change(dateInput, { target: { value: tomorrowString } });
 
     const checkButton = screen.getByText("Check Date & Time");
     fireEvent.click(checkButton);
 
     await waitFor(() => {
-      expect(screen.getByText(/in the future/i)).toBeInTheDocument();
+      expect(screen.getByText(/Valid Date & Time/i)).toBeInTheDocument();
     });
   });
 
-  test("handles weekend detection", async () => {
+  test("handles date validation correctly", async () => {
     render(<DateTimeChecker />);
 
-    // Set a known Saturday (2024-12-28 is a Saturday)
-    const dateInput = screen.getByLabelText(/Date:/i);
-    fireEvent.change(dateInput, { target: { value: "2024-12-28" } });
+    // Set a known Saturday (28/12/2024 is a Saturday)
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
+    fireEvent.change(dateInput, { target: { value: "28/12/2024" } });
 
     const checkButton = screen.getByText("Check Date & Time");
     fireEvent.click(checkButton);
 
     await waitFor(() => {
-      expect(screen.getByText(/Weekend:/i)).toBeInTheDocument();
+      expect(screen.getByText(/Valid Date & Time/i)).toBeInTheDocument();
+    });
+
+    expect(screen.getByText(/Days in month: 31/i)).toBeInTheDocument();
+  });
+
+  test("handles leap year date correctly - February 29, 2000", async () => {
+    render(<DateTimeChecker />);
+
+    // Test leap year February 29, 2000 (2000 is a leap year)
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
+    fireEvent.change(dateInput, { target: { value: "29/02/2000" } });
+
+    const checkButton = screen.getByText("Check Date & Time");
+    fireEvent.click(checkButton);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Valid Date & Time/i)).toBeInTheDocument();
+    });
+
+    // Verify it shows February 29, not February 28
+    expect(screen.getByText(/February 29, 2000/i)).toBeInTheDocument();
+    expect(screen.getByText(/Days in month: 29/i)).toBeInTheDocument();
+  });
+
+  test("rejects invalid leap year date - February 29, 1900", async () => {
+    render(<DateTimeChecker />);
+
+    // Test non-leap year February 29, 1900 (1900 is not a leap year)
+    const dateInput = screen.getByLabelText(/Date \(dd\/mm\/yyyy\):/i);
+    fireEvent.change(dateInput, { target: { value: "29/02/1900" } });
+
+    const checkButton = screen.getByText("Check Date & Time");
+    fireEvent.click(checkButton);
+
+    await waitFor(() => {
+      expect(screen.getByText(/NOT correct date time/i)).toBeInTheDocument();
     });
   });
 });

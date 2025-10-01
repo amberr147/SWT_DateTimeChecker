@@ -111,14 +111,14 @@ const DateTimeChecker = () => {
     const dateString = `${day}/${month}/${year}`;
 
     if (isValidDate(year, month, day)) {
-      // Show additional validation result
-      const date = new Date(year, month - 1, day);
+      // Show additional validation result - use UTC to avoid timezone issues
+      const date = new Date(Date.UTC(year, month - 1, day));
       const options = {
         weekday: "long",
         year: "numeric",
         month: "long",
         day: "numeric",
-        timeZone: timezone,
+        timeZone: "UTC",
       };
 
       let resultText = `✅ Valid Date & Time\n`;

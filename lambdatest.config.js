@@ -1,8 +1,8 @@
 require("dotenv").config();
 
 const lambdaTestConfig = {
-  user: process.env.LAMBDATEST_USERNAME || "your_username",
-  key: process.env.LAMBDATEST_ACCESS_KEY || "your_access_key",
+  user: process.env.LAMBDATEST_USERNAME,
+  key: process.env.LAMBDATEST_ACCESS_KEY,
   server: "hub.lambdatest.com",
 
   capabilities: [
