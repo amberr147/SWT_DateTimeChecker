@@ -98,5 +98,3 @@ Mobile browser configurations on cloud testing platforms change frequently. The 
 - 📱 **Mobile:** Manually confirmed working on latest iPhone
 - 🌐 **Deployed:** Live on https://dtchman.netlify.app
 - ⚡ **Performance:** All features working smoothly
-
-**Bạn có thể tự hào chia sẻ link này với bất kỳ ai!** 🎊

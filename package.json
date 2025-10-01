@@ -16,7 +16,6 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "demo:teacher": "node scripts/teacher-demo.js",
     "test:cross-browser": "node scripts/cross-browser-test.js",
     "eject": "react-scripts eject"
   },

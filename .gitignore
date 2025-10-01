@@ -1,1 +1,13 @@
 node_modules
+
+# Build files
+/build
+/dist
+*.min.js
+*.map
+
+# Production
+/build/static/js/*.js
+/build/static/css/*.css
+
+/history

@@ -31,67 +31,32 @@ const DateTimeChecker = () => {
     return { day, month, year };
   };
 
-  // Validate day with specific messages
-  const validateDay = (day) => {
+  // Validate all components and collect all errors
+  const validateAllComponents = (day, month, year) => {
+    const errors = [];
+
+    // Validate day
     if (isNaN(day)) {
-      setResult({
-        type: "error",
-        message: "❌ Input data for Day is incorrect format!",
-      });
-      return false;
+      errors.push("❌ Input data for Day is incorrect format!");
+    } else if (day < 1 || day > 31) {
+      errors.push("❌ Input data for Day is out of range!");
     }
 
-    if (day < 1 || day > 31) {
-      setResult({
-        type: "error",
-        message: "❌ Input data for Day is out of range!",
-      });
-      return false;
-    }
-
-    return true;
-  };
-
-  // Validate month
-  const validateMonth = (month) => {
+    // Validate month
     if (isNaN(month)) {
-      setResult({
-        type: "error",
-        message: "❌ Input data for Month is incorrect format!",
-      });
-      return false;
+      errors.push("❌ Input data for Month is incorrect format!");
+    } else if (month < 1 || month > 12) {
+      errors.push("❌ Input data for Month is out of range!");
     }
 
-    if (month < 1 || month > 12) {
-      setResult({
-        type: "error",
-        message: "❌ Input data for Month is out of range!",
-      });
-      return false;
-    }
-
-    return true;
-  };
-
-  // Validate year
-  const validateYear = (year) => {
+    // Validate year
     if (isNaN(year)) {
-      setResult({
-        type: "error",
-        message: "❌ Input data for Year is incorrect format!",
-      });
-      return false;
+      errors.push("❌ Input data for Year is incorrect format!");
+    } else if (year < 1000 || year > 9999) {
+      errors.push("❌ Input data for Year is out of range!");
     }
 
-    if (year < 1000 || year > 9999) {
-      setResult({
-        type: "error",
-        message: "❌ Input data for Year is out of range!",
-      });
-      return false;
-    }
-
-    return true;
+    return errors;
   };
 
   // Check if date exists in Gregorian calendar
@@ -131,10 +96,16 @@ const DateTimeChecker = () => {
 
     const { day, month, year } = parsed;
 
-    // Validate each component
-    if (!validateDay(day)) return;
-    if (!validateMonth(month)) return;
-    if (!validateYear(year)) return;
+    // Validate all components and collect errors
+    const validationErrors = validateAllComponents(day, month, year);
+
+    if (validationErrors.length > 0) {
+      setResult({
+        type: "error",
+        message: validationErrors.join("\n"),
+      });
+      return;
+    }
 
     // Check if date is valid
     const dateString = `${day}/${month}/${year}`;
@@ -337,18 +308,6 @@ const DateTimeChecker = () => {
       <div className="time-display">
         <h3>Current Time in {timezone}:</h3>
         <p className="current-time">{exampleDateTime}</p>
-      </div>
-
-      <div className="validation-info">
-        <h3>Validation Rules:</h3>
-        <ul>
-          <li>📅 Format: dd/mm/yyyy (e.g., 25/12/2024)</li>
-          <li>🔢 Day: 1-31 (must be valid for the month)</li>
-          <li>📅 Month: 1-12</li>
-          <li>📆 Year: 1000-9999</li>
-          <li>✅ Date must exist in Gregorian calendar</li>
-          <li>⚠️ Invalid entries will show specific error messages</li>
-        </ul>
       </div>
     </div>
   );

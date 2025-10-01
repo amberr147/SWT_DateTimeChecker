@@ -40,7 +40,7 @@ async function runTestOnCapability(capability) {
       10000
     );
     await dateInput.clear();
-    await dateInput.sendKeys("25/12/2024"); // dd/mm/yyyy format
+    await dateInput.sendKeys("29/02/2025"); // dd/mm/yyyy format
     console.log("✅ Date input works");
 
     // Test 3: Timezone selection
