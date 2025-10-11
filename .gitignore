@@ -11,3 +11,5 @@ node_modules
 /build/static/css/*.css
 
 /history
+/.history
+.history
