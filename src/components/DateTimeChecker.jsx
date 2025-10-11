@@ -24,8 +24,44 @@ const DateTimeChecker = () => {
 
   // Main validation function (delegates to DateTimeValidator)
   const validateDateTime = () => {
-    const res = validator.validate(dateInput, inputTime, timezone);
-    setResult(res);
+    try {
+      console.log('🔍 Safari Debug - Validation started:', { dateInput, inputTime, timezone });
+
+      // Safari compatibility: Force a reflow before validation
+      if (window.safari || /Safari/.test(navigator.userAgent)) {
+        const reflow = document.body.offsetHeight; // Force reflow
+        console.log('🔍 Safari Debug - Forced reflow:', reflow > 0);
+      }
+
+      const res = validator.validate(dateInput, inputTime, timezone);
+      console.log('🔍 Safari Debug - Validation result:', res);
+
+      // Safari compatibility: Use setTimeout to ensure DOM update
+      setTimeout(() => {
+        setResult(res);
+        console.log('🔍 Safari Debug - State set, result should be visible');
+
+        // Force another reflow for Safari
+        if (window.safari || /Safari/.test(navigator.userAgent)) {
+          const resultElement = document.querySelector('.result');
+          if (resultElement) {
+            console.log('🔍 Safari Debug - Result element found:', resultElement);
+            resultElement.style.display = 'block';
+          } else {
+            console.log('🔍 Safari Debug - Result element not found in DOM');
+          }
+        }
+      }, 10);
+
+    } catch (error) {
+      console.error('Validation error:', error);
+      setTimeout(() => {
+        setResult({
+          type: "error",
+          message: "❌ An error occurred during validation. Please try again."
+        });
+      }, 10);
+    }
   };
 
   // Use validator helper for timezone formatting when needed
@@ -164,14 +200,10 @@ const DateTimeChecker = () => {
         </div>
       </div>
 
-      {result && (
-        <div
-          className={`result ${result.type === "success" ? "success-message" : "error-message"
-            }`}
-        >
-          <pre>{result.message}</pre>
-        </div>
-      )}
+      <div className={`result ${result ? (result.type === "success" ? "success-message" : "error-message") : "hidden"}`}>
+        {result && <pre>{result.message}</pre>}
+        {!result && <div style={{ display: 'none' }}>Waiting for validation...</div>}
+      </div>
 
       <div className="time-display">
         <h3>Now in {timezone}</h3>
