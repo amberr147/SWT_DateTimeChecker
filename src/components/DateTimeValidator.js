@@ -30,7 +30,7 @@ class DateTimeValidator {
 
     if (isNaN(year)) {
       errors.push("❌ Input data for Year is incorrect format!");
-    } else if (year < 1000 || year > 9999) {
+    } else if (year < 1000 || year > 3000) {
       errors.push("❌ Input data for Year is out of range!");
     }
 
@@ -90,38 +90,19 @@ class DateTimeValidator {
       return { type: "error", message: validationErrors.join("\n") };
     }
 
-    const dateString = `${day}/${month}/${year}`;
+    const dateString = `${day.toString().padStart(2, "0")}/${month
+      .toString()
+      .padStart(2, "0")}/${year}`;
     if (this.isValidDate(year, month, day)) {
-      const date = new Date(Date.UTC(year, month - 1, day));
-      const options = {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "UTC",
+      return {
+        type: "success",
+        message: `${dateString} is correct date time!`,
       };
-
-      let resultText = `✅ Valid Date & Time\n`;
-      resultText += `Date: ${date.toLocaleDateString("en-US", options)}\n`;
-
-      if (inputTime) {
-        const [hours, minutes] = inputTime.split(":");
-        resultText += `Time: ${hours}:${minutes}\n`;
-        const fullDateTime = new Date(year, month - 1, day, hours, minutes);
-        const timeInTimezone = this.getCurrentTimeInTimezone(
-          fullDateTime,
-          timezone
-        );
-        resultText += `In ${timezone}: ${timeInTimezone}\n`;
-      }
-
-      resultText += `Days in month: ${this.getDaysInMonth(year, month)}`;
-      return { type: "success", message: resultText };
     }
 
     return {
       type: "error",
-      message: `❌ ${dateString} is NOT correct date time!\nThis date does not exist in the Gregorian calendar.`,
+      message: `${dateString} is NOT correct date time!`,
     };
   }
 }
